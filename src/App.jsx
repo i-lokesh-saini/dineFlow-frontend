@@ -5,6 +5,7 @@ import Login from '#pages/auth/Login'
 import SignUp from '#pages/auth/SignUp'
 import Admin from '#pages/admin/Admin'
 import Kitchen from '#pages/kitchen/Kitchen'
+import Customer from '#pages/customer/Customer'
 
 
 const App = () => {
@@ -24,7 +25,7 @@ const App = () => {
             <Kitchen />
           </ProtectedRoute>
         } />
-        <Route path="*" element={<Login />} />
+        <Route path="*" element={<Customer />} />
       </Routes>
     </BrowserRouter>
     // <Login />
