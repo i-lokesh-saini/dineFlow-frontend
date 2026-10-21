@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+
+:root {
+    --primary: #F2CA50;
+    --seconday: #C8C6C5;
+    --tertiary: #8fe289;
+    --neutral: #121414;
+}
+
+
+@layer components {
+
+    /* auth */
+    .auth {
+        @apply bg-[url('/bg-auth.png')] bg-repeat bg-center bg-cover;
+
+        .layer {
+            @apply bg-neutral-950/80 w-full h-full;
+        }
+
+        .btn {
+            @apply w-full bg-(--primary) text-neutral-900 text-base font-bold tracking-wide px-3 rounded-full py-2 flex items-center justify-center gap-2 mt-8;
+        }
+    }
+
+    /* heading */
+
+    #heading {
+        .heading {
+            @apply text-center text-(--primary) font-serif uppercase font-bold text-4xl
+        }
+
+        .title {
+            @apply text-center text-(--seconday) text-lg max-w-xl mt-2;
+        }
+    }
+
+    #input {
+
+        .input-box {
+            @apply flex justify-center items-center bg-mist-800 px-5 py-2 rounded-full mb-5 mt-3 outline-none;
+        }
+
+
+        label {
+            @apply text-(--primary) text-sm font-medium;
+        }
+
+        .input {
+            @apply text-(--seconday) text-lg w-full outline-none;
+        }
+
+    }
+
+    option {
+        @apply text-(--seconday) bg-(--primary);
+    }
+}
+
+@layer base {}
