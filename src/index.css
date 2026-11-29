@@ -1,11 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
 @import "tailwindcss";
 
 
+
 :root {
-    --primary: #F2CA50;
-    --seconday: #C8C6C5;
+    color-scheme: dark;
+
+    --background: #121414;
+    --on-background: #e2e2e2;
+    --primary: #f2ca50;
+    --secondary: #c8c6c5;
     --tertiary: #8fe289;
-    --neutral: #121414;
+    --error: #ffb4ab;
+}
+
+@theme inline {
+    /* Only the colors below are available */
+    /* --color-*: initial; */
+    --color-background: var(--background);
+    --color-on-background: var(--on-background);
+    --color-primary: var(--primary);
+    --color-secondary: var(--secondary);
+    --color-tertiary: var(--tertiary);
+    --color-error: var(--error);
+}
+
+@theme {
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+    --radius-sm: 0.5rem;
+    --radius: 1rem;
+    --radius-md: 1.5rem;
+    --radius-lg: 2rem;
+    --radius-xl: 3rem;
+
+    --spacing-base: 8px;
+    --spacing-container-padding: 32px;
+    --spacing-gutter: 24px;
+    --spacing-stack-sm: 12px;
+    --spacing-stack-md: 24px;
+}
+
+@layer base {
+    body {
+        @apply bg-background text-on-background font-body antialiased;
+    }
+}
+
+/* Typography */
+@utility display-lg {
+    font-family: var(--font-display);
+    font-size: 48px;
+    line-height: 56px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+@utility headline-lg {
+    font-family: var(--font-display);
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 600;
+
+    @media (width < 48rem) {
+        font-size: 28px;
+        line-height: 36px;
+    }
+}
+
+@utility headline-lg-mobile {
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 600;
+}
+
+@utility title-md {
+    font-family: var(--font-body);
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+}
+
+@utility body-lg {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+}
+
+@utility body-sm {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+}
+
+@utility label-caps {
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
 
@@ -55,6 +153,19 @@
 
     option {
         @apply text-(--seconday) bg-(--primary);
+    }
+
+    /* customer */
+    .customer {
+        @apply bg-[url('/bg-auth.png')] bg-repeat bg-center bg-contain;
+
+        .layer {
+            @apply bg-neutral-950/80 w-full h-full;
+        }
+
+        .btn {
+            @apply w-full bg-(--primary) text-neutral-900 text-base font-bold tracking-wide px-3 rounded-full py-2 flex items-center justify-center gap-2 mt-8;
+        }
     }
 }
 
