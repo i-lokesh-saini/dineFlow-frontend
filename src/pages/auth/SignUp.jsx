@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import Auth from '#components/layouts/Auth';
-import Heading from '#components/layouts/Heading';
+import Auth from '#components/layouts/auth/Auth';
+import Heading from '#components/layouts/auth/Heading';
 import Input from '#components/ui/Input';
 import { Link, useNavigate } from 'react-router';
 import axiosInstance from '#utils/axiosInstance';
